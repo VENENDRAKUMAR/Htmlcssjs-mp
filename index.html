@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VibeStream Pro</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo">Vibe<span>Stream</span></div>
+    </div>
+    <div class="header-actions">
+      <div class="theme-toggle">
+        <i class="ri-sun-line"></i>
+        <label class="switch">
+          <input type="checkbox" id="themeSwitch"/>
+          <span class="slider"></span>
+        </label>
+        <i class="ri-moon-line"></i>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="search-bar">
+        <i class="ri-search-2-line"></i>
+        <input type="text" id="searchInput" placeholder="Search vibes...">
+      </div>
+
+      <nav class="tabs">
+        <button class="tab-link active" onclick="switchTab('online')">
+          <i class="ri-fire-line"></i> Trending
+        </button>
+        <button class="tab-link" onclick="switchTab('saved')">
+          <i class="ri-heart-3-line"></i> My Vibe
+        </button>
+      </nav>
+
+      <div id="onlinePlaylist" class="list active"></div>
+      <div id="savedPlaylist" class="list"></div>
+    </aside>
+
+    <aside class="right-panel">
+      <section class="playlist-section">
+        <div class="playlist-header">
+          <h2>Playlists</h2>
+          <div class="create-row">
+            <input type="text" id="playlistNameInput" placeholder="Enter playlist name..."/>
+            <button id="createPlaylistBtn" class="primary">
+              <i class="ri-play-list-add-line"></i> Create
+            </button>
+          </div>
+        </div>
+
+        <div class="playlist-display">
+          <h3>Current Playlist</h3>
+          <ul id="currentPlaylistList" class="playlist-list"></ul>
+
+          <h3>All Playlists</h3>
+          <ul id="allPlaylistsList" class="playlist-list"></ul>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Fixed Bottom Player -->
+  <main id="mainPlayer" class="player-container">
+    <button id="minimizeBtn" class="mob-toggle">
+      <i class="ri-arrow-down-s-line"></i>
+    </button>
+
+    <div class="player-content">
+      <!-- Left: Album Art + Song Info -->
+      <div class="player-left">
+        <div id="disk" class="main-disk"></div>
+        <div class="song-detail">
+          <h1 id="trackTitle">Ready to Vibe?</h1>
+          <p id="trackArtist">Search a song to start</p>
+        </div>
+      </div>
+
+      <!-- Center: Controls + Progress -->
+      <div class="player-center">
+        <div class="main-controls">
+          <button id="prev" class="sec-btn">
+            <i class="ri-skip-back-fill"></i>
+          </button>
+          <button id="playPause" class="play-btn">
+            <i class="ri-play-fill"></i>
+          </button>
+          <button id="next" class="sec-btn">
+            <i class="ri-skip-forward-fill"></i>
+          </button>
+        </div>
+        <div class="progress-box">
+          <span id="currentTime">0:00</span>
+          <input type="range" id="seekSlider" value="0" max="100">
+          <span id="duration">0:00</span>
+        </div>
+      </div>
+
+      <!-- Right: Volume + Playlist Actions -->
+      <div class="player-right">
+        <div class="volume-control">
+          <i class="ri-volume-down-line"></i>
+          <input type="range" id="volumeSlider" value="80" max="100">
+          <i class="ri-volume-up-line"></i>
+        </div>
+        <div class="quick-add">
+          <select id="playlistSelect">
+            <option value="" selected disabled>Select playlist</option>
+          </select>
+          <button id="addCurrentToPlaylist">
+            <i class="ri-add-line"></i> Add
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
